@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCC Aviation Community Group</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Add Leaflet.js for Map functionality -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <!-- Include FontAwesome for plane icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- Home Page -->
+    <header>
+       
+     <!-- Navigation Section -->
+     <nav>
+        <!-- Logo -->
+        <div class="logo">
+            <img src="https://static.vecteezy.com/system/resources/previews/016/469/320/non_2x/aircraft-airplane-flight-taking-off-plane-logo-vector.jpg" alt="Aviation Logo">
+        </div>
+
+        <!-- Hamburger Menu for Mobile (Initially Hidden) -->
+        <div class="hamburger-menu" onclick="toggleMenu()">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="member-area.html">Member Area</a></li>
+            <li><a href="community-group.html">Community Group</a></li>
+            <li><a href="places-to-fly.html">Latest Places to Fly</a></li>
+            <li><a href="training-online.html">Training Online</a></li>
+            <li><a href="reviews.html">Review</a></li>
+        </ul>
+
+        <!-- Close Icon for Mobile Menu (Only visible inside the popup) -->
+        <div class="close-menu" onclick="closeMenu()">X</div>
+    </nav>
+
+    <!-- Your Content Here -->       
+        
+    <section class="welcome-section">
+        <h1>Welcome to the NCC Aviation Community Group</h1>
+      </section>      
+    </header>
+
+    <!-- Main Content -->
+    <main>
+       
+        <section id="intro">
+            <div class="content">
+                <h2>About the Community</h2>
+                <p>Join our aviation community to learn, share, and discover new technologies in aviation.</p>
+                <div class="buttons">
+                    <button class="learn-more-btn">Learn More</button>
+                    <button class="sign-up-btn">Sign Up</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="latest-news">
+            <h2>Latest News in Aviation</h2>
+            <div class="news-container">
+                <article class="news-item">
+                    <h3>New Aviation Technology to Revolutionize Air Travel</h3>
+                    <p><strong>Affected Airline:</strong> AirTech Airlines</p>
+                    <p><strong>Published:</strong> 2024-11-20, 14:00 GMT</p>
+                    <p>Experts predict that new innovations in aviation technology, including electric planes and AI-driven flight systems, will make air travel more sustainable and efficient. Learn more about these exciting developments!</p>
+                    <a href="#">Read more...</a>
+                </article>
+        
+                <article class="news-item">
+                    <h3>Global Aviation Industry Recovers Post-Pandemic</h3>
+                    <p><strong>Affected Airline:</strong> SkyGlobal Airlines</p>
+                    <p><strong>Published:</strong> 2024-11-19, 09:00 GMT</p>
+                    <p>The aviation sector is seeing significant growth in travel demand. Airlines are ramping up services as more people are flying again after the pandemic restrictions were lifted. Find out how the industry is bouncing back.</p>
+                    <a href="#">Read more...</a>
+                </article>
+        
+                <article class="news-item">
+                    <h3>New Aviation Regulations on Sustainable Fuel</h3>
+                    <p><strong>Affected Airline:</strong> GreenSky Airways</p>
+                    <p><strong>Published:</strong> 2024-11-18, 16:30 GMT</p>
+                    <p>As part of the global effort to reduce carbon emissions, the aviation industry has introduced new regulations to make sustainable aviation fuel (SAF) more accessible to airlines worldwide. Here's what this means for the future of air travel.</p>
+                    <a href="#">Read more...</a>
+                </article>
+        
+                <article class="news-item">
+                    <h3>Airline Safety Standards Raised to New Heights</h3>
+                    <p><strong>Affected Airline:</strong> AirSafe International</p>
+                    <p><strong>Published:</strong> 2024-11-17, 11:15 GMT</p>
+                    <p>In response to growing concerns over passenger safety, aviation authorities are implementing new safety protocols that include enhanced cockpit security, more stringent passenger screening, and more.</p>
+                    <a href="#">Read more...</a>
+                </article>
+        
+            </div>
+        </section>
+    </section>
+
+    <main>
+        <section id="flight-monitoring">
+            <h2>Live Flight Monitoring Map</h2>
+            <div id="map" style="height: 600px;"></div> <!-- Increased height for better map visibility -->
+        </section>
+    </main>
+
+
+    <script>
+        // Initialize the Leaflet map with a more realistic tile layer (using CartoDB Positron)
+        var map = L.map('map').setView([51.505, -0.09], 3);  // Set the zoom level and center position
+
+        // Set up a more realistic map style
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        }).addTo(map);
+
+        // Example of mock flight data (flight positions with latitude, longitude)
+        var flights = [
+            {
+                id: "FL123",
+                lat: 37.7749, // San Francisco
+                lon: -122.4194,
+                heading: 90, // Direction of travel (east)
+                status: "On Time",
+                airline: "NCC Airlines",
+                route: [[37.7749, -122.4194], [39.9042, 116.4074], [40.7128, -74.0060]] // SF to Beijing to NY
+            },
+            {
+                id: "FL456",
+                lat: 40.7128, // New York
+                lon: -74.0060,
+                heading: 180, // Direction of travel (south)
+                status: "Delayed",
+                airline: "Global Airways",
+                route: [[40.7128, -74.0060], [34.0522, -118.2437]] // NY to LA
+            },
+            {
+                id: "FL789",
+                lat: 51.5074, // London
+                lon: -0.1278,
+                heading: 270, // Direction of travel (west)
+                status: "On Time",
+                airline: "SkyFly",
+                route: [[51.5074, -0.1278], [48.8566, 2.3522], [52.3794, 4.9009]] // London to Paris to Amsterdam
+            },
+            {
+                id: "FL321",
+                lat: 34.0522, // Los Angeles
+                lon: -118.2437,
+                heading: 60, // Direction of travel (northeast)
+                status: "On Time",
+                airline: "Air USA",
+                route: [[34.0522, -118.2437], [41.8781, -87.6298]] // LA to Chicago
+            },
+            {
+                id: "FL654",
+                lat: 40.7306, // New York
+                lon: -73.9352,
+                heading: 120, // Direction of travel (southeast)
+                status: "Delayed",
+                airline: "Air India",
+                route: [[40.7306, -73.9352], [35.6895, 139.6917]] // NY to Tokyo
+            },
+            {
+                id: "FL987",
+                lat: 48.8566, // Paris
+                lon: 2.3522,
+                heading: 240, // Direction of travel (west)
+                status: "On Time",
+                airline: "JetConnect",
+                route: [[48.8566, 2.3522], [41.9028, 12.4964]] // Paris to Rome
+            }
+        ];
+
+        // Function to add flight markers to the map
+        function addFlightMarkers(flights) {
+            flights.forEach(flight => {
+                // Select icon based on status
+                var iconClass = flight.status === "Delayed" ? "fas fa-plane-departure" : "fas fa-plane-arrival";
+
+                // Create a marker with FontAwesome icons
+                var marker = L.marker([flight.lat, flight.lon], {
+                    icon: L.divIcon({
+                        className: 'leaflet-div-icon',
+                        html: `<i class="${iconClass}" style="color:${flight.status === 'Delayed' ? 'red' : 'green'}; font-size: 24px;"></i>`
+                    })
+                }).addTo(map).bindPopup(`
+                    <strong>Flight ID:</strong> ${flight.id}<br>
+                    <strong>Airline:</strong> ${flight.airline}<br>
+                    <strong>Status:</strong> ${flight.status}<br>
+                    <strong>Direction:</strong> ${flight.heading}°<br>
+                `);
+
+                // Draw the route (flight path)
+                var route = L.polyline(flight.route, {color: 'blue', weight: 2}).addTo(map);
+                route.bindPopup(`<strong>Route:</strong> ${flight.id} Path`);
+                
+                // Add dots to track the individual route points
+                flight.route.forEach((point, index) => {
+                    L.circleMarker(point, {
+                        radius: 5,
+                        color: 'red',
+                        fillOpacity: 1
+                    }).addTo(map);
+                });
+                
+                // Join the dots with a red line
+                var redLine = L.polyline(flight.route, {color: 'red', weight: 3}).addTo(map);
+                redLine.bindPopup(`<strong>Red Line:</strong> Connecting route points of ${flight.id}`);
+            });
+        }
+
+        // Add the mock flights to the map
+        addFlightMarkers(flights);
+
+        // Simulate real-time flight updates (e.g., moving flights, changing status)
+        function updateFlightPositions() {
+            flights.forEach(flight => {
+                // Update position with random movement to simulate flight progress
+                flight.lat += (Math.random() - 0.5) * 0.05; // Small random change in latitude
+                flight.lon += (Math.random() - 0.5) * 0.05; // Small random change in longitude
+                
+                // Update marker positions with new FontAwesome icons and flight status
+                var updatedIconClass = flight.status === "Delayed" ? "fas fa-plane-departure" : "fas fa-plane-arrival";
+
+                // Update marker position
+                var newMarker = L.marker([flight.lat, flight.lon], {
+                    icon: L.divIcon({
+                        className: 'leaflet-div-icon',
+                        html: `<i class="${updatedIconClass}" style="color:${flight.status === 'Delayed' ? 'red' : 'green'}; font-size: 24px;"></i>`
+                    })
+                }).addTo(map);
+                newMarker.bindPopup(`
+                    <strong>Flight ID:</strong> ${flight.id}<br>
+                    <strong>Airline:</strong> ${flight.airline}<br>
+                    <strong>Status:</strong> ${flight.status}<br>
+                    <strong>Direction:</strong> ${flight.heading}°<br>
+                `);
+
+                // Extend the route path with updated position
+                flight.route.push([flight.lat, flight.lon]);
+                var updatedRoute = L.polyline(flight.route, {color: 'blue', weight: 2}).addTo(map);
+                updatedRoute.bindPopup(`<strong>Route:</strong> ${flight.id} Path`);
+
+                // Add a new dot for the new position
+                L.circleMarker([flight.lat, flight.lon], {
+                    radius: 5,
+                    color: 'red',
+                    fillOpacity: 1
+                }).addTo(map);
+            });
+        }
+
+        // Update positions every 5 seconds (simulate movement)
+        setInterval(updateFlightPositions, 5000);
+
+    </script>
+
+
+
+    <section id="reviews">
+        <h2>Customer Reviews</h2>
+        <div class="review-container">
+            <!-- 1st Review -->
+            <div class="review-item">
+                <div class="stars">
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9734;</span>
+                </div>
+                <p class="customer-name">John Doe</p>
+                <p class="customer-comment">"Amazing experience flying with this airline. Comfortable seats, great service, and top-notch safety measures!"</p>
+            </div>
+    
+            <!-- 2nd Review -->
+            <div class="review-item">
+                <div class="stars">
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                </div>
+                <p class="customer-name">Jane Smith</p>
+                <p class="customer-comment">"Best flight I've ever taken! The staff was friendly, the food was great, and the entertainment options were fantastic."</p>
+            </div>
+    
+            <!-- 3rd Review -->
+            <div class="review-item">
+                <div class="stars">
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9734;</span>
+                    <span class="star">&#9734;</span>
+                </div>
+                <p class="customer-name">Michael Johnson</p>
+                <p class="customer-comment">"The flight was smooth, but I wish the seating could have been a bit more comfortable. Overall, a good experience."</p>
+            </div>
+    
+            <!-- 4th Review -->
+            <div class="review-item">
+                <div class="stars">
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                </div>
+                <p class="customer-name">Laura Thompson</p>
+                <p class="customer-comment">"Excellent service from check-in to landing. I will definitely fly with them again!"</p>
+            </div>
+        </div>
+    </section>
+        
+    <section id="trusted-corporations">
+        <h3>Trusted Corporations</h3>
+        <div class="logos">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNL8I-Nn4mNAD7yY0iVAvkLfY4cMiNmVCtZS4f26k2-GBLwHbcWSa3K002Gqr_ZdKLiO4&usqp=CAU" alt="Partner 1" class="logo">
+            <img src="https://www.shutterstock.com/image-vector/aviation-logo-vector-creative-design-600nw-1994694197.jpg" alt="Partner 2" class="logo">
+            <img src="https://www.shutterstock.com/image-vector/flight-1989-logo-simple-illustration-600w-1119584312.jpg" alt="Partner 3" class="logo">
+            <img src="https://nimbusaerotech.com/logo/NimbusLVF.svg" alt="Partner 4" class="logo">
+            <img src="https://www.shutterstock.com/image-vector/flight-simulator-icon-vintage-propeller-600w-2120597621.jpg" alt="Partner 5" class="logo">
+            <img src="https://as2.ftcdn.net/v2/jpg/04/48/66/71/1000_F_448667103_hX9bs0k46yCY3CDe89nqiDy4iYjO8Y9H.jpg" alt="Partner 6" class="logo">
+        </div>
+    </section>
+
+    </main>
+ <!-- Footer -->
+ <footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Follow Us</h4>
+            <ul>
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Twitter</a></li>
+                <li><a href="#">Instagram</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Community Group</a></li>
+                <li><a href="#">Reviews</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Contact Info</h4>
+            <ul>
+                <li><a href="#">Email: info@nccaviation.com</a></li>
+                <li><a href="#">Phone: +123-456-7890</a></li>
+            </ul>
+        </div>
+    </div>
+    <p>&copy; 2024 NCC Aviation Community Group</p>
+</footer>
+    
+ <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById("nav-links");
+            const hamburger = document.querySelector(".hamburger-menu");
+            const closeMenu = document.querySelector(".close-menu");
+
+            navLinks.classList.toggle("active");
+            hamburger.classList.toggle("hide");
+            closeMenu.classList.toggle("show");
+        }
+
+        function closeMenu() {
+            const navLinks = document.getElementById("nav-links");
+            const hamburger = document.querySelector(".hamburger-menu");
+            const closeMenu = document.querySelector(".close-menu");
+
+            navLinks.classList.remove("active");
+            hamburger.classList.remove("hide");
+            closeMenu.classList.remove("show");
+        }
+    </script>
+
+</body>
+</html>

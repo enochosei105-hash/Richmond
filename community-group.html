@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Aviation Community Chat</title>
+    <link rel="stylesheet" href="chat.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+</head>
+<body>
+
+    <header>
+        
+     <!-- Navigation Section -->
+     <nav>
+        <!-- Logo -->
+        <div class="logo">
+            <img src="https://static.vecteezy.com/system/resources/previews/016/469/320/non_2x/aircraft-airplane-flight-taking-off-plane-logo-vector.jpg" alt="Aviation Logo">
+        </div>
+
+        <!-- Hamburger Menu for Mobile (Initially Hidden) -->
+        <div class="hamburger-menu" onclick="toggleMenu()">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="member-area.html">Member Area</a></li>
+            <li><a href="community-group.html">Community Group</a></li>
+            <li><a href="places-to-fly.html">Latest Places to Fly</a></li>
+            <li><a href="training-online.html">Training Online</a></li>
+            <li><a href="reviews.html">Review</a></li>
+        </ul>
+
+        <!-- Close Icon for Mobile Menu (Only visible inside the popup) -->
+        <div class="close-menu" onclick="closeMenu()">X</div>
+    </nav>
+
+    </header>
+
+    <main>
+        <section id="chat-box">
+            <div class="chat-container">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                    <h2>Live Aviation Community Chat</h2>
+                    <button id="close-chat" onclick="closeChat()">X</button>
+                </div>
+                
+                <!-- Chat Messages Area -->
+                <div id="message-area" class="message-area">
+                    <!-- Messages will be loaded dynamically here -->
+                </div>
+
+                <!-- Message Input -->
+                <div class="chat-input">
+                    <input type="text" id="user-message" placeholder="Type your aviation questions..." />
+                    <button onclick="sendMessage()">✈️ Send</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 NCC Aviation Community Group</p>
+    </footer>
+
+    <script src="chat.js"></script>
+</body>
+</html>

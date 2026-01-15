@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Submission</title>
+    <link rel="stylesheet" href="review.css"> <!-- External CSS file -->
+</head>
+
+<body>
+    <div class="review-form">
+        <div class="review-container">
+            <h3>Submit Your Review</h3>
+            <input type="text" id="reviewer-name" placeholder="Your Name" required>
+            <textarea id="review-comment" rows="4" placeholder="Write your review here..." required></textarea>
+        </div>
+        
+        <div class="star-rating-container">
+            <label for="review-rating">Rate your experience:</label>
+            <div id="star-rating" class="star-rating">
+                <span class="star" data-value="1">&#9734;</span>
+                <span class="star" data-value="2">&#9734;</span>
+                <span class="star" data-value="3">&#9734;</span>
+                <span class="star" data-value="4">&#9734;</span>
+                <span class="star" data-value="5">&#9734;</span>
+            </div>
+        </div>
+        <button onclick="submitReview()">Submit Review</button>
+    </div>
+
+    <!-- Back Button -->
+    <button class="back-button" onclick="goBack()">Go Back</button>
+
+    <script>
+        // Handle star click for rating selection
+        let selectedRating = 0;
+
+        document.querySelectorAll('#star-rating .star').forEach(star => {
+            star.addEventListener('click', function () {
+                selectedRating = parseInt(this.getAttribute('data-value'));
+                updateStarRating(selectedRating);
+            });
+        });
+
+        function updateStarRating(rating) {
+            const stars = document.querySelectorAll('#star-rating .star');
+            stars.forEach(star => {
+                star.innerHTML = '&#9734;';  // Set all stars to empty initially
+            });
+
+            for (let i = 0; i < rating; i++) {
+                stars[i].innerHTML = '&#9733;'; // Fill the stars up to the selected rating
+            }
+        }
+
+        function submitReview() {
+            var name = document.getElementById("reviewer-name").value;
+            var comment = document.getElementById("review-comment").value;
+
+            if (name === "" || comment === "" || selectedRating === 0) {
+                alert("Please fill in all fields, including the star rating.");
+                return;
+            }
+
+            var reviewItem = document.createElement("div");
+            reviewItem.classList.add("review-item");
+
+            var stars = document.createElement("div");
+            stars.classList.add("stars");
+            for (let i = 1; i <= 5; i++) {
+                var star = document.createElement("span");
+                star.classList.add("star");
+                if (i <= selectedRating) {
+                    star.innerHTML = "&#9733;"; // filled star
+                } else {
+                    star.innerHTML = "&#9734;"; // empty star
+                }
+                stars.appendChild(star);
+            }
+
+            var nameElement = document.createElement("p");
+            nameElement.classList.add("customer-name");
+            nameElement.textContent = name;
+
+            var commentElement = document.createElement("p");
+            commentElement.classList.add("customer-comment");
+            commentElement.textContent = '"' + comment + '"';
+
+            reviewItem.appendChild(stars);
+            reviewItem.appendChild(nameElement);
+            reviewItem.appendChild(commentElement);
+
+            var reviewsSection = document.createElement("div");
+            reviewsSection.id = "reviews-section";
+            reviewsSection.appendChild(reviewItem);
+            document.body.appendChild(reviewsSection);
+
+            document.getElementById("reviewer-name").value = "";
+            document.getElementById("review-comment").value = "";
+            selectedRating = 0;
+            updateStarRating(0);  // Reset stars
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</body>
+
+</html>

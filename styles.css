@@ -1,0 +1,1450 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366);
+}
+
+/* Navigation Styles */
+nav {
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366); /* Updated aviation-inspired gradient */
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1000;
+}
+
+nav .logo img {
+    width: 70px; /* Set logo width */
+    height: 60px; /* Set logo height */
+    border-radius: 50%; /* Circular logo */
+    object-fit: cover;
+    display: block;
+    margin-right: 400px;
+    overflow: hidden;
+    object-fit: cover;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: flex-end; /* Align links to the right */
+    align-items: center;
+    margin: 0;
+    gap: 10px; /* Reduced gap between links */
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px; /* Increased font size for desktop */
+    font-weight: bold;
+    letter-spacing: 1px; /* Slight spacing for modern look */
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+    color: #FFD700; /* Highlight color on hover */
+    transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
+/* Hamburger Menu Styles - Visible only on mobile viewports */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.hamburger-menu .bar {
+    background-color: white;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* Popup Menu for Mobile */
+nav ul.active {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #1E75D8, #56C6E8, #2D3E69, #003366); /* Matching gradient for the popup */
+    text-align: right; /* Align text to the right */
+    padding: 60px 20px; /* Padding to push content below hamburger menu */
+    border-radius: 8px;
+}
+
+nav ul li {
+    margin: 15px 0;
+}
+
+nav ul li a {
+    font-size: 15px; /* Reduced font size */
+    font-weight: 600;
+    color: white;
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover {
+    color: #FFD700; /* Highlight color on hover */
+}
+
+/* Close Menu Button Styles */
+.close-menu {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 25px; /* Reduced size */
+    font-weight: normal; /* Reduced font weight */
+    color: red; /* Set to red */
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.close-menu.show {
+    display: block; /* Visible when active */
+}
+
+.close-menu:hover {
+    background-color: rgba(255, 0, 0, 0.2); /* Light red background on hover */
+}
+
+/* Mobile Viewport Styles */
+@media (max-width: 768px) {
+    nav ul {
+        display: none; /* Hide the navigation on mobile */
+    }
+
+    .hamburger-menu {
+        display: flex; /* Show the hamburger menu */
+    }
+
+    nav .logo {
+        display: none; /* Hide the logo on mobile */
+    }
+
+    .close-menu {
+        display: none; /* Ensure close button isn't visible before menu opens */
+    }
+
+    nav ul.active {
+        display: block;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
+    nav ul li a {
+        font-size: 15px; /* Font size for mobile */
+    }
+
+    .hamburger-menu {
+        margin-right: 20px; /* Add more spacing between the hamburger icon and text */
+    }
+}
+
+/* Desktop Viewport Styles */
+@media (min-width: 769px) {
+    nav ul {
+        display: flex; /* Display links in a row */
+    }
+
+    nav ul li {
+        margin: 0 20px; /* Add more spacing between nav links */
+    }
+
+    nav ul li a {
+        font-size: 20px; /* Increased font size */
+        font-weight: 700; /* Bold text */
+        color: white;
+        letter-spacing: 1px; /* Slight letter-spacing for modern styling */
+        transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+    }
+
+    nav ul li a:hover {
+        color: #FFD700; /* Highlight color on hover */
+        transform: scale(1.1); /* Slight zoom effect on hover */
+    }
+
+    nav .logo {
+        display: block; /* Show logo on desktop */
+    }
+
+    .hamburger-menu {
+        display: none; /* Hide the hamburger icon */
+    }
+
+    nav ul.active {
+        display: flex; /* Keep the desktop navigation as flex */
+    }
+}
+/* Set up a full-screen container for the section */
+.welcome-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;  /* Makes the section cover the full viewport height */
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366); /* Updated aviation-inspired gradient */
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+    padding: 0 20px;
+  }
+  
+  /* General Styles */
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366);
+}
+
+/* Navigation Styles */
+nav {
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366); /* Updated aviation-inspired gradient */
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1000;
+}
+
+nav .logo img {
+    width: 70px; /* Set logo width */
+    height: 60px; /* Set logo height */
+    border-radius: 50%; /* Circular logo */
+    object-fit: cover;
+    display: block;
+    margin-right: 20px; /* Reduced margin for better spacing */
+    overflow: hidden;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: flex-end; /* Align links to the right */
+    align-items: center;
+    margin: 0;
+    gap: 5px; /* Adjusted gap for balance */
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px; /* Increased font size for desktop */
+    font-weight: bold;
+    letter-spacing: 1px; /* Slight spacing for modern look */
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+    color: #FFD700; /* Highlight color on hover */
+    transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
+/* Hamburger Menu Styles - Visible only on mobile viewports */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.hamburger-menu .bar {
+    background-color: white;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* Popup Menu for Mobile */
+nav ul.active {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #1E75D8, #56C6E8, #2D3E69, #003366); /* Matching gradient for the popup */
+    text-align: right; /* Align text to the right */
+    padding: 60px 20px; /* Padding to push content below hamburger menu */
+    border-radius: 8px;
+}
+
+nav ul li {
+    margin: 15px 0;
+}
+
+nav ul li a {
+    font-size: 18px; /* Increased font size for mobile */
+    font-weight: 600;
+    color: white;
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover {
+    color: #FFD700; /* Highlight color on hover */
+}
+
+/* Close Menu Button Styles */
+.close-menu {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 25px; /* Reduced size */
+    font-weight: normal; /* Reduced font weight */
+    color: red; /* Set to red */
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.close-menu.show {
+    display: block; /* Visible when active */
+}
+
+.close-menu:hover {
+    background-color: rgba(255, 0, 0, 0.2); /* Light red background on hover */
+}
+
+/* Mobile Viewport Styles */
+@media (max-width: 768px) {
+    nav ul {
+        display: none; /* Hide the navigation on mobile */
+    }
+
+    .hamburger-menu {
+        display: flex; /* Show the hamburger menu */
+    }
+
+    nav .logo {
+        display: none; /* Hide the logo on mobile */
+    }
+
+    .close-menu {
+        display: block; /* Show close menu button on mobile */
+    }
+
+    nav ul.active {
+        display: block;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
+    nav ul li a {
+        font-size: 18px; /* Larger font size on mobile */
+    }
+
+    .hamburger-menu {
+        margin-right: 20px; /* More spacing between the hamburger icon and text */
+    }
+}
+
+/* Desktop Viewport Styles */
+@media (min-width: 769px) {
+    nav ul {
+        display: flex; /* Display links in a row */
+    }
+
+    nav ul li {
+        margin: 0 20px; /* Add more spacing between nav links */
+    }
+
+    nav ul li a {
+        font-size: 18px; /* Standard font size for desktop */
+        font-weight: 700; /* Bold text */
+        color: white;
+        letter-spacing: 1px; /* Slight letter-spacing for modern styling */
+        transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+    }
+
+    nav ul li a:hover {
+        color: #FFD700; /* Highlight color on hover */
+        transform: scale(1.1); /* Slight zoom effect on hover */
+    }
+
+    nav .logo {
+        display: block; /* Show logo on desktop */
+    }
+
+    .hamburger-menu {
+        display: none; /* Hide the hamburger icon */
+    }
+
+    nav ul.active {
+        display: flex; /* Keep the desktop navigation as flex */
+    }
+}
+
+/* Fullscreen welcome section */
+.welcome-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 30vh;  /* Makes the section cover the full viewport height */
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366); /* Updated aviation-inspired gradient */
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+    padding: 0 20px;
+}
+
+.welcome-section h1 {
+    font-size: 70px;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+    margin: 0;
+    padding: 0;
+    opacity: 0;  /* Start with an invisible h1 */
+    animation: fadeIn 5s ease-out forwards; /* Animation when it fades in */
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5); /* Add a shadow for better contrast */
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .welcome-section h1 {
+        font-size: 2.5rem; /* Slightly smaller on medium screens */
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .welcome-section {
+        padding: 0 10px;
+    }
+
+    .welcome-section h1 {
+        font-size: 1.8rem; /* Even smaller on small screens */
+    }
+
+    @keyframes slideIn {
+        0% {
+            opacity: 0;
+            transform: translateX(100%);
+        }
+        100% {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .welcome-section h1 {
+        animation: slideIn 1.5s ease-out forwards; /* Slide-in animation for mobile screens */
+    }
+}
+
+@media screen and (max-width: 320px) {
+    .welcome-section h1 {
+        font-size: 1.6rem; /* Adjust for very small screens */
+    }
+}
+
+
+/* Slideshow Background Styling for the Intro Section */
+#intro {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    animation: slideshow 30s infinite linear; /* Smooth continuous transition */
+    opacity: 0.8; /* Increased opacity for the background */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#intro::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Slightly reduced opacity for dark overlay */
+    z-index: 1;
+}
+
+#intro .content {
+    z-index: 2; /* Ensure the content is on top of the overlay */
+    position: relative;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+#intro h2 {
+    font-size: 5vw; /* Use viewport width (vw) to adjust size */
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6); /* Added shadow for better readability */
+}
+
+#intro p {
+    font-size: 3vw; /* Adjust paragraph font size using vw */
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); /* Added shadow to text for clarity */
+}
+
+/* Buttons Styling */
+#intro .buttons {
+    margin-top: 20px;
+}
+
+button {
+    background-color: #ff7e5f;
+    color: white;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 10px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #feb47b;
+}
+
+.learn-more-btn, .sign-up-btn {
+    font-size: 1.2rem;
+}
+
+/* Slideshow Keyframes for Continuous Background Images */
+@keyframes slideshow {
+    0% { background-image: url('https://flightlineaviationmedia.com/wp-content/uploads/2020/12/photography_home_2.jpg'); }
+    10% { background-image: url('https://igiaviationdelhi.com/wp-content/uploads/2024/02/Aboutus-Banner-Image-1024x576.jpg'); }
+    20% { background-image: url('https://files.worldwildlife.org/wwfcmsprod/images/cutting_aviation_pollution_airplane_at_sunset_shutterstock/story_full_width/2act785jsq_cutting_aviation_pollution_airplane_at_sunset_shutterstock.jpg'); }
+    30% { background-image: url('https://images.deccanherald.com/deccanherald%2F2024-02%2Ff1341c6d-24f3-4732-b8c8-1a897b89ecf6%2FiStock_1073261410.jpg?auto=format%2Ccompress&fmt=webp&fit=max&format=webp&q=70&w=400&dpr=2'); }
+    40% { background-image: url('https://www.oxfordsaudia.com/wp-content/uploads/2020/06/1_0022_1.Leisure-Flight.jpg'); }
+    50% { background-image: url('https://www.shutterstock.com/image-photo/time-landing-aviation-marshaller-meeting-600nw-1156244293.jpg'); }
+    60% { background-image: url('https://img.freepik.com/premium-photo/flight-attendant-stewardesses-standing-runway-near-airplane-jet-modern-passenger-plane-man-women-with-luggage-wear-uniform-teamwork-civil-commercial-aviation-air-travel-concept_341052-2297.jpg'); }
+    70% { background-image: url('https://media.istockphoto.com/id/1370906288/photo/young-stewardess-that-is-in-formal-black-clothes-is-standing-indoors-in-the-plane.jpg?s=612x612&w=0&k=20&c=kRDLgAJNS6q9cwvuUMrLEdNBy_ip5Ne7Zw3wvW3kCu4='); }
+    80% { background-image: url('https://www.sheffield.com/wp-content/uploads/iwan-shimko-642299-unsplash.jpg'); }
+    90% { background-image: url('https://www.mycism.com/wp-content/uploads/2020/10/ground-staff-aviation-career-cism.jpeg'); }
+    100% { background-image: url('https://static.vecteezy.com/system/resources/previews/016/469/320/non_2x/aircraft-airplane-flight-taking-off-plane-logo-vector.jpg'); }
+}
+
+/* Text Animation: Fade In and Grow */
+@keyframes fadeInAndGrow {
+    0% {
+        opacity: 0;
+        font-size: 1.5rem; /* Initial small font size */
+    }
+    100% {
+        opacity: 1;
+        font-size: 3rem; /* Final large font size */
+    }
+}
+
+/* Latest News Section Styling */
+#latest-news {
+    padding: 50px 20px;
+}
+
+#latest-news h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-align: center;
+    font-weight: bold;
+    color: #333; /* Ensure visibility */
+}
+
+#latest-news p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+#latest-news a {
+    font-size: 1.3rem;
+    color: #ff7e5f;
+    text-decoration: none;
+}
+
+#latest-news a:hover {
+    color: #feb47b;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h2 {
+        font-size: 2rem;
+    }
+
+    p {
+        font-size: 1.5rem;
+    }
+
+    button {
+        font-size: 1rem;
+        padding: 10px 18px;
+    }
+
+    #intro h2 {
+        font-size: 6vw;
+    }
+
+    #intro p {
+        font-size: 4vw;
+    }
+}
+
+/* Remove specific mobile styles at max-width 390px */
+@media (max-width: 390px) {
+    /* Remove specific styles for this screen size to prevent overriding */
+    #intro h2 {
+        font-size: 40px; /* Keep the viewport width scaling */
+    }
+
+    #intro p {
+        font-size: 20px; /* Keep consistent scaling */
+    }
+
+    button {
+        font-size: 15px;
+        padding: 10px 20px;
+    }
+    .learn-more-btn, .sign-up-btn{
+        font-size: 15px;
+    }
+
+    #latest-news h2 {
+        font-size: 1.8rem;
+    }
+
+    #latest-news p {
+        font-size: 1rem;
+    }
+}
+
+
+/* Latest News Section */
+#latest-news {
+    padding: 50px 20px;
+    text-align: center;
+    color: #333;
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366);
+}
+
+#latest-news h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #2a4d79; /* Aviation-inspired color */
+}
+
+#latest-news p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+#latest-news a {
+    font-size: 1.3rem;
+    color: #ff7e5f; /* Aviation orange theme */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#latest-news a:hover {
+    color: #feb47b;
+}
+
+/* Video Background Section */
+
+/* Trusted Corporations Section */
+#trusted-corporations {
+    padding: 40px 100px;
+    background-color: #ffffff; /* Light blue background */
+    text-align: center;
+    color: #2a4d79;
+}
+
+#trusted-corporations .logos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 150px;
+    margin-top: 30px;
+}
+
+#trusted-corporations .logo {
+    width: 120px; /* Set a fixed size for logos */
+    height: 100px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+#trusted-corporations .logo:hover {
+    transform: scale(1.1); /* Zoom effect on hover */
+}
+
+/* Responsive Design for Mobile and Tablet */
+@media (max-width: 768px) {
+    #latest-news h2 {
+        font-size: 2rem;
+    }
+
+    #latest-news p, #latest-news a {
+        font-size: 1rem;
+    }
+
+    #trusted-corporations h2 {
+        font-size: 2rem;
+    }
+
+    #trusted-corporations .logos {
+        gap: 20px;
+        justify-content: center;
+    }
+
+    #trusted-corporations .logo {
+        width: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    #latest-news h2 {
+        font-size: 1.5rem;
+    }
+
+    #latest-news p {
+        font-size: 1rem;
+    }
+
+    #trusted-corporations h2 {
+        font-size: 1.8rem;
+    }
+
+    #trusted-corporations .logo {
+        width: 80px;
+    }
+}
+/* Latest News Section */
+#latest-news {
+    padding: 50px 20px;
+}
+
+#latest-news h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: fadeIn 2s ease-out;
+}
+
+.news-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.news-item {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.news-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.news-item h3 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+}
+
+.news-item p {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.news-item a {
+    color: #ff7e5f;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.news-item a:hover {
+    color: #feb47b;
+}
+
+/* Review Section */
+#reviews {
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366);
+    padding: 50px 20px;
+}
+
+#reviews h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.review-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px;
+}
+
+.review-item {
+    background-color: #fff;
+    padding: 20px;
+    width: 300px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.review-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.stars {
+    font-size: 1.5rem;
+    color: #f4b400;
+}
+
+.star {
+    margin-right: 5px;
+}
+
+.customer-name {
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 1.1rem;
+}
+
+.customer-comment {
+    font-size: 1rem;
+    color: #333;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .news-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .review-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .review-item {
+        width: 80%;
+    }
+}
+
+@media (max-width: 480px) {
+    .news-container {
+        grid-template-columns: 1fr;
+    }
+
+    .review-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .review-item {
+        width: 90%;
+    }
+}
+/* Latest News Section */
+#latest-news {
+    padding: 50px 20px;
+    margin-top: 100px;
+    margin-bottom: 100px;
+}
+
+#latest-news h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: fadeIn 2s ease-out;
+}
+
+.news-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 items per row */
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.news-item {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 100%;
+}
+
+.news-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.news-item h3 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+.news-item p {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.news-item a {
+    color: #ff7e5f;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.news-item a:hover {
+    color: #feb47b;
+}
+
+.news-item strong {
+    font-weight: bold;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+    .news-container {
+        grid-template-columns: repeat(2, 1fr); /* 2 items per row on tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .news-container {
+        grid-template-columns: 1fr; /* 1 item per row on small screens */
+    }
+}
+/* Latest News Section */
+#latest-news {
+    padding: 50px 20px;
+    background-color: #ffffff;
+}
+
+#latest-news h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: fadeIn 2s ease-out;
+    color: #333;
+}
+
+/* Container for News Items */
+.news-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 items per row */
+    gap: 20px;
+    padding: 20px 0;
+}
+
+/* News Item Boxes */
+.news-item {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 100%;
+    height: 500px;
+}
+
+.news-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Title Styling */
+.news-item h3 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* Affected Airline and Date Background Color */
+.news-item p {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366);
+    color: white;
+    border-radius: 5px;
+}
+
+/* Link Styling */
+.news-item a {
+    color: #ff7e5f;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.news-item a:hover {
+    color: #feb47b;
+}
+
+.news-item strong {
+    font-weight: bold;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+    .news-container {
+        grid-template-columns: repeat(2, 1fr); /* 2 items per row on tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .news-container {
+        grid-template-columns: 1fr; /* 1 item per row on small screens */
+    }
+}
+/* Trusted Corporations Section Styling */
+#trusted-corporations {
+    padding: 0px 0px;
+    background-color: #f9f9f9;
+    text-align: center;
+    animation: fadeIn 1s ease-out;
+}
+
+#trusted-corporations h3 {
+    margin-top: 0%;
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366);
+    font-size: 2.6rem;
+    margin-bottom: 30px;
+    color: #ffffff;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5); /* Add a shadow for better contrast */
+    animation: fadeIn 1s ease-out;
+    margin-bottom: 0%;
+}
+
+/* Logo Container Styling */
+.logos {
+    background-color: white;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 logos per row by default */
+    gap: 20px;
+    justify-items: center;
+}
+
+/* Logo Image Styling */
+.logo {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 0.8;
+    animation: bounceIn 1.5s ease-in-out forwards; /* Apply bounce animation */
+}
+
+/* Bouncing Animation */
+@keyframes bounceIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Hover Effect for Logos */
+.logo:hover {
+    transform: scale(1.05);
+    opacity: 1;
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Responsive Layout for Tablets and Phones */
+@media (max-width: 1200px) {
+    .logos {
+        grid-template-columns: repeat(3, 1fr); /* 3 logos per row on medium screens */
+    }
+}
+
+@media (max-width: 1024px) {
+    .logos {
+        grid-template-columns: repeat(2, 1fr); /* 2 logos per row on tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .logos {
+        grid-template-columns: 1fr; /* 1 logo per row on mobile */
+    }
+
+    #trusted-corporations h3 {
+        font-size: 2rem; /* Smaller title font size for mobile */
+    }
+
+    .logo {
+        width: 90%; /* Adjust image width to fit the mobile view */
+    }
+}
+
+@media (max-width: 480px) {
+    .logos {
+        grid-template-columns: 1fr; /* 1 logo per row on extra-small mobile screens */
+        gap: 15px; /* Reduced gap between logos for very small screens */
+    }
+
+    #trusted-corporations h3 {
+        font-size: 1.5rem; /* Even smaller font size for extra-small screens */
+    }
+}
+
+footer {
+    background-color: #f8f8f8; /* Light gray background for a modern touch */
+    padding: 40px 20px;
+    border-top: 2px solid #ff7e5f; /* Subtle border matching header gradient */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Soft shadow to lift the footer */
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* Three columns layout for larger screens */
+    gap: 40px;
+    align-items: start; /* Aligns content to the top of the grid for consistency */
+}
+
+h4 {
+    font-size: 1.9rem;
+    color: #333;
+    margin-bottom: 20px;
+    font-family: 'Helvetica Neue', Arial, sans-serif; /* Professional and modern font */
+    font-weight: 600;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+ul li {
+    margin-bottom: 10px;
+}
+
+a {
+    text-decoration: none;
+    color: #333;
+    font-size: 1.3rem;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #ff7e5f; /* Matching the gradient theme */
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.social-icon {
+    font-size: 1.4em;
+    transition: color 0.3s ease;
+}
+
+.social-icon:hover {
+    color: #ff7e5f; /* Highlight on hover */
+}
+
+.contact-info p {
+    font-size: 1.1rem;
+    color: #555;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    border-top: 2px solid #ddd; /* Adds a subtle divider for footer info */
+    padding-top: 20px;
+    justify-content: center;
+}
+
+.footer-info {
+    font-size: 1.3rem;
+    color: #777;
+    margin-top: 10px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Mobile & Tablet Responsive Design */
+
+/* For Tablets and Small Desktop Screens */
+@media (max-width: 1024px) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr; /* Two columns on smaller screens */
+        gap: 30px;
+    }
+
+    .footer-bottom {
+        margin-top: 30px;
+    }
+
+    h4 {
+        font-size: 1.6rem;
+    }
+}
+
+/* For Mobile Screens */
+@media (max-width: 768px) {
+    .footer-content {
+        grid-template-columns: 1fr; /* Stack the content into one column on mobile */
+        gap: 20px;
+    }
+
+    .footer-bottom {
+        margin-top: 20px;
+    }
+
+    .footer-info {
+        font-size: 1rem;
+    }
+
+    .social-links {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 15px;
+    }
+
+    .social-icon, ul li a {
+        font-size: 1rem; /* Adjust font size for mobile screens */
+    }
+
+    h4 {
+        font-size: 1.4rem;
+    }
+}
+
+/* Extra Small Mobile Screens */
+@media (max-width: 480px) {
+    .footer-content {
+        gap: 15px; /* Reduce gap between sections on very small screens */
+    }
+
+    .social-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .footer-bottom {
+        margin-top: 15px;
+    }
+}
+/* Footer Styles */
+footer {
+    background-color: white;
+    color: #333;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 3px solid #003366;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.footer-section h4 {
+    font-size: 1.5rem;
+    color: #003366;
+    margin-bottom: 10px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: #333;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+    color: #003366;
+}
+
+footer p {
+    margin-top: 20px;
+    font-size: 1rem;
+    color: #555;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .faq-item h2 {
+        font-size: 1.4rem;
+    }
+
+    .faq-item p {
+        font-size: 1rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .faq-item h2 {
+        font-size: 1.2rem;
+    }
+
+    .faq-item p {
+        font-size: 0.95rem;
+    }
+
+    .chatbot-icon {
+        padding: 12px;
+        font-size: 1.8rem;
+    }
+
+    footer {
+        padding: 20px;
+    }
+
+    .footer-section h4 {
+        font-size: 1.4rem;
+    }
+
+    .footer-section ul li a {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .faq-item h2 {
+        font-size: 1.1rem;
+    }
+
+    .faq-item p {
+        font-size: 0.9rem;
+    }
+
+    .chatbot-icon {
+        padding: 10px;
+        font-size: 1.6rem;
+    }
+
+    footer {
+        padding: 10px;
+    }
+}
+#flight-monitoring {
+    padding: 30px;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+#map {
+    height: 600px; /* Increased height for better map visibility */
+}

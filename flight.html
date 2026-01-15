@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Monitoring Map - NCC Aviation</title>
+    <link rel="stylesheet" href="flight.css">
+    <!-- Add Leaflet.js for Map functionality -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <!-- Include FontAwesome for plane icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="member-area.html">Member Area</a></li>
+                <li><a href="community-group.html">Community Group</a></li>
+                <li><a href="places-to-fly.html">Latest Places to Fly</a></li>
+                <li><a href="training-online.html">Training Online</a></li>
+                <li><a href="reviews.html">Review</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="flight-monitoring">
+            <h2>Live Flight Monitoring Map</h2>
+            <div id="map" style="height: 600px;"></div> <!-- Increased height for better map visibility -->
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 NCC Aviation</p>
+    </footer>
+
+    <script>
+        // Initialize the Leaflet map with a more realistic tile layer (using CartoDB Positron)
+        var map = L.map('map').setView([51.505, -0.09], 3);  // Set the zoom level and center position
+
+        // Set up a more realistic map style
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        }).addTo(map);
+
+        // Example of mock flight data (flight positions with latitude, longitude)
+        var flights = [
+            {
+                id: "FL123",
+                lat: 37.7749, // San Francisco
+                lon: -122.4194,
+                heading: 90, // Direction of travel (east)
+                status: "On Time",
+                airline: "NCC Airlines",
+                route: [[37.7749, -122.4194], [39.9042, 116.4074], [40.7128, -74.0060]] // SF to Beijing to NY
+            },
+            {
+                id: "FL456",
+                lat: 40.7128, // New York
+                lon: -74.0060,
+                heading: 180, // Direction of travel (south)
+                status: "Delayed",
+                airline: "Global Airways",
+                route: [[40.7128, -74.0060], [34.0522, -118.2437]] // NY to LA
+            },
+            {
+                id: "FL789",
+                lat: 51.5074, // London
+                lon: -0.1278,
+                heading: 270, // Direction of travel (west)
+                status: "On Time",
+                airline: "SkyFly",
+                route: [[51.5074, -0.1278], [48.8566, 2.3522], [52.3794, 4.9009]] // London to Paris to Amsterdam
+            },
+            {
+                id: "FL321",
+                lat: 34.0522, // Los Angeles
+                lon: -118.2437,
+                heading: 60, // Direction of travel (northeast)
+                status: "On Time",
+                airline: "Air USA",
+                route: [[34.0522, -118.2437], [41.8781, -87.6298]] // LA to Chicago
+            },
+            {
+                id: "FL654",
+                lat: 40.7306, // New York
+                lon: -73.9352,
+                heading: 120, // Direction of travel (southeast)
+                status: "Delayed",
+                airline: "Air India",
+                route: [[40.7306, -73.9352], [35.6895, 139.6917]] // NY to Tokyo
+            },
+            {
+                id: "FL987",
+                lat: 48.8566, // Paris
+                lon: 2.3522,
+                heading: 240, // Direction of travel (west)
+                status: "On Time",
+                airline: "JetConnect",
+                route: [[48.8566, 2.3522], [41.9028, 12.4964]] // Paris to Rome
+            }
+        ];
+
+        // Function to add flight markers to the map
+        function addFlightMarkers(flights) {
+            flights.forEach(flight => {
+                // Select icon based on status
+                var iconClass = flight.status === "Delayed" ? "fas fa-plane-departure" : "fas fa-plane-arrival";
+
+                // Create a marker with FontAwesome icons
+                var marker = L.marker([flight.lat, flight.lon], {
+                    icon: L.divIcon({
+                        className: 'leaflet-div-icon',
+                        html: `<i class="${iconClass}" style="color:${flight.status === 'Delayed' ? 'red' : 'green'}; font-size: 24px;"></i>`
+                    })
+                }).addTo(map).bindPopup(`
+                    <strong>Flight ID:</strong> ${flight.id}<br>
+                    <strong>Airline:</strong> ${flight.airline}<br>
+                    <strong>Status:</strong> ${flight.status}<br>
+                    <strong>Direction:</strong> ${flight.heading}°<br>
+                `);
+
+                // Draw the route (flight path)
+                var route = L.polyline(flight.route, {color: 'blue', weight: 2}).addTo(map);
+                route.bindPopup(`<strong>Route:</strong> ${flight.id} Path`);
+                
+                // Add dots to track the individual route points
+                flight.route.forEach((point, index) => {
+                    L.circleMarker(point, {
+                        radius: 5,
+                        color: 'red',
+                        fillOpacity: 1
+                    }).addTo(map);
+                });
+                
+                // Join the dots with a red line
+                var redLine = L.polyline(flight.route, {color: 'red', weight: 3}).addTo(map);
+                redLine.bindPopup(`<strong>Red Line:</strong> Connecting route points of ${flight.id}`);
+            });
+        }
+
+        // Add the mock flights to the map
+        addFlightMarkers(flights);
+
+        // Simulate real-time flight updates (e.g., moving flights, changing status)
+        function updateFlightPositions() {
+            flights.forEach(flight => {
+                // Update position with random movement to simulate flight progress
+                flight.lat += (Math.random() - 0.5) * 0.05; // Small random change in latitude
+                flight.lon += (Math.random() - 0.5) * 0.05; // Small random change in longitude
+                
+                // Update marker positions with new FontAwesome icons and flight status
+                var updatedIconClass = flight.status === "Delayed" ? "fas fa-plane-departure" : "fas fa-plane-arrival";
+
+                // Update marker position
+                var newMarker = L.marker([flight.lat, flight.lon], {
+                    icon: L.divIcon({
+                        className: 'leaflet-div-icon',
+                        html: `<i class="${updatedIconClass}" style="color:${flight.status === 'Delayed' ? 'red' : 'green'}; font-size: 24px;"></i>`
+                    })
+                }).addTo(map);
+                newMarker.bindPopup(`
+                    <strong>Flight ID:</strong> ${flight.id}<br>
+                    <strong>Airline:</strong> ${flight.airline}<br>
+                    <strong>Status:</strong> ${flight.status}<br>
+                    <strong>Direction:</strong> ${flight.heading}°<br>
+                `);
+
+                // Extend the route path with updated position
+                flight.route.push([flight.lat, flight.lon]);
+                var updatedRoute = L.polyline(flight.route, {color: 'blue', weight: 2}).addTo(map);
+                updatedRoute.bindPopup(`<strong>Route:</strong> ${flight.id} Path`);
+
+                // Add a new dot for the new position
+                L.circleMarker([flight.lat, flight.lon], {
+                    radius: 5,
+                    color: 'red',
+                    fillOpacity: 1
+                }).addTo(map);
+            });
+        }
+
+        // Update positions every 5 seconds (simulate movement)
+        setInterval(updateFlightPositions, 5000);
+
+    </script>
+
+</body>
+</html>

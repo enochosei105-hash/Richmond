@@ -1,0 +1,841 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fa;
+    color: #333;
+    margin: 0;
+}
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366);
+}
+
+/* Navigation Styles */
+nav {
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366); /* Updated aviation-inspired gradient */
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1000;
+}
+
+nav .logo img {
+    width: 70px; /* Set logo width */
+    height: 60px; /* Set logo height */
+    border-radius: 50%; /* Circular logo */
+    object-fit: cover;
+    display: block;
+    margin-right: 400px;
+    overflow: hidden;
+    object-fit: cover;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: flex-end; /* Align links to the right */
+    align-items: center;
+    margin: 0;
+    gap: 10px; /* Reduced gap between links */
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px; /* Increased font size for desktop */
+    font-weight: bold;
+    letter-spacing: 1px; /* Slight spacing for modern look */
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+    color: #FFD700; /* Highlight color on hover */
+    transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
+/* Hamburger Menu Styles - Visible only on mobile viewports */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.hamburger-menu .bar {
+    background-color: white;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* Popup Menu for Mobile */
+nav ul.active {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #1E75D8, #56C6E8, #2D3E69, #003366); /* Matching gradient for the popup */
+    text-align: right; /* Align text to the right */
+    padding: 60px 20px; /* Padding to push content below hamburger menu */
+    border-radius: 8px;
+}
+
+nav ul li {
+    margin: 15px 0;
+}
+
+nav ul li a {
+    font-size: 15px; /* Reduced font size */
+    font-weight: 600;
+    color: white;
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover {
+    color: #FFD700; /* Highlight color on hover */
+}
+
+/* Close Menu Button Styles */
+.close-menu {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 25px; /* Reduced size */
+    font-weight: normal; /* Reduced font weight */
+    color: red; /* Set to red */
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.close-menu.show {
+    display: block; /* Visible when active */
+}
+
+.close-menu:hover {
+    background-color: rgba(255, 0, 0, 0.2); /* Light red background on hover */
+}
+
+/* Mobile Viewport Styles */
+@media (max-width: 768px) {
+    nav ul {
+        display: none; /* Hide the navigation on mobile */
+    }
+
+    .hamburger-menu {
+        display: flex; /* Show the hamburger menu */
+    }
+
+    nav .logo {
+        display: none; /* Hide the logo on mobile */
+    }
+
+    .close-menu {
+        display: none; /* Ensure close button isn't visible before menu opens */
+    }
+
+    nav ul.active {
+        display: block;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
+    nav ul li a {
+        font-size: 15px; /* Font size for mobile */
+    }
+
+    .hamburger-menu {
+        margin-right: 20px; /* Add more spacing between the hamburger icon and text */
+    }
+}
+
+/* Desktop Viewport Styles */
+@media (min-width: 769px) {
+    nav ul {
+        display: flex; /* Display links in a row */
+    }
+
+    nav ul li {
+        margin: 0 20px; /* Add more spacing between nav links */
+    }
+
+    nav ul li a {
+        font-size: 20px; /* Increased font size */
+        font-weight: 700; /* Bold text */
+        color: white;
+        letter-spacing: 1px; /* Slight letter-spacing for modern styling */
+        transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+    }
+
+    nav ul li a:hover {
+        color: #FFD700; /* Highlight color on hover */
+        transform: scale(1.1); /* Slight zoom effect on hover */
+    }
+
+    nav .logo {
+        display: block; /* Show logo on desktop */
+    }
+
+    .hamburger-menu {
+        display: none; /* Hide the hamburger icon */
+    }
+
+    nav ul.active {
+        display: flex; /* Keep the desktop navigation as flex */
+    }
+}
+/* Set up a full-screen container for the section */
+.welcome-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;  /* Makes the section cover the full viewport height */
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366); /* Updated aviation-inspired gradient */
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+    padding: 0 20px;
+  }
+  
+  /* General Styles */
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366);
+}
+
+/* Navigation Styles */
+nav {
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366); /* Updated aviation-inspired gradient */
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1000;
+}
+
+nav .logo img {
+    width: 70px; /* Set logo width */
+    height: 60px; /* Set logo height */
+    border-radius: 50%; /* Circular logo */
+    object-fit: cover;
+    display: block;
+    margin-right: 20px; /* Reduced margin for better spacing */
+    overflow: hidden;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: flex-end; /* Align links to the right */
+    align-items: center;
+    margin: 0;
+    gap: 5px; /* Adjusted gap for balance */
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px; /* Increased font size for desktop */
+    font-weight: bold;
+    letter-spacing: 1px; /* Slight spacing for modern look */
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+    color: #FFD700; /* Highlight color on hover */
+    transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
+/* Hamburger Menu Styles - Visible only on mobile viewports */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.hamburger-menu .bar {
+    background-color: white;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* Popup Menu for Mobile */
+nav ul.active {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #1E75D8, #56C6E8, #2D3E69, #003366); /* Matching gradient for the popup */
+    text-align: right; /* Align text to the right */
+    padding: 60px 20px; /* Padding to push content below hamburger menu */
+    border-radius: 8px;
+}
+
+nav ul li {
+    margin: 15px 0;
+}
+
+nav ul li a {
+    font-size: 18px; /* Increased font size for mobile */
+    font-weight: 600;
+    color: white;
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover {
+    color: #FFD700; /* Highlight color on hover */
+}
+
+/* Close Menu Button Styles */
+.close-menu {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 25px; /* Reduced size */
+    font-weight: normal; /* Reduced font weight */
+    color: red; /* Set to red */
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.close-menu.show {
+    display: block; /* Visible when active */
+}
+
+.close-menu:hover {
+    background-color: rgba(255, 0, 0, 0.2); /* Light red background on hover */
+}
+
+/* Mobile Viewport Styles */
+@media (max-width: 768px) {
+    nav ul {
+        display: none; /* Hide the navigation on mobile */
+    }
+
+    .hamburger-menu {
+        display: flex; /* Show the hamburger menu */
+    }
+
+    nav .logo {
+        display: none; /* Hide the logo on mobile */
+    }
+
+    .close-menu {
+        display: block; /* Show close menu button on mobile */
+    }
+
+    nav ul.active {
+        display: block;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
+    nav ul li a {
+        font-size: 18px; /* Larger font size on mobile */
+    }
+
+    .hamburger-menu {
+        margin-right: 20px; /* More spacing between the hamburger icon and text */
+    }
+}
+
+/* Desktop Viewport Styles */
+@media (min-width: 769px) {
+    nav ul {
+        display: flex; /* Display links in a row */
+    }
+
+    nav ul li {
+        margin: 0 20px; /* Add more spacing between nav links */
+    }
+
+    nav ul li a {
+        font-size: 18px; /* Standard font size for desktop */
+        font-weight: 700; /* Bold text */
+        color: white;
+        letter-spacing: 1px; /* Slight letter-spacing for modern styling */
+        transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+    }
+
+    nav ul li a:hover {
+        color: #FFD700; /* Highlight color on hover */
+        transform: scale(1.1); /* Slight zoom effect on hover */
+    }
+
+    nav .logo {
+        display: block; /* Show logo on desktop */
+    }
+
+    .hamburger-menu {
+        display: none; /* Hide the hamburger icon */
+    }
+
+    nav ul.active {
+        display: flex; /* Keep the desktop navigation as flex */
+    }
+}
+
+/* Main Content */
+main {
+    padding: 20px;
+}
+
+/* Intro Section */
+.intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.intro h1 {
+    font-size: 2.5rem;
+    color: #1e3a8a;
+}
+
+.intro p {
+    font-size: 1.1rem;
+    color: #555;
+    max-width: 800px;
+    margin: 10px auto;
+}
+
+/* Courses Section */
+.courses {
+    margin-bottom: 40px;
+}
+
+.courses h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #0066cc;
+    margin-bottom: 20px;
+}
+
+.course-list {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.course-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 450px;
+    text-align: center;
+}
+
+.course-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.course-card h3 {
+    font-size: 1.5rem;
+    margin-top: 10px;
+    color: #1e3a8a;
+}
+
+.course-card p {
+    font-size: 1rem;
+    color: #555;
+}
+
+.course-card a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background-color: #0066cc;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.course-card a:hover {
+    background-color: #004999;
+}
+
+/* Common styling */
+section {
+    padding: 2rem;
+    margin-bottom: 2rem;
+    background-color: #f9f9f9;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+p {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Why Choose Us Section */
+.why-choose-us {
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.why-choose-us ul {
+    padding-left: 1rem;
+}
+
+.why-choose-us li {
+    display: flex;
+    align-items: center;
+}
+
+.why-choose-us li strong {
+    margin-right: 0.5rem;
+    color: #003366;
+}
+
+/* General Styles */
+.testimonial {
+    padding: 2rem;
+    background-color: #f1f1f1;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.testimonial h2 {
+    font-size: 2.5rem;
+    color: #003366;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.testimonial h2 i {
+    color: #ff9f00;
+    font-size: 1.5rem;
+}
+
+.testimonial-cards {
+    display: flex;
+    justify-content: space-around;
+    gap: 2rem;
+    flex-wrap: wrap;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.testimonial-card {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: calc(50% - 1rem);
+    transform: scale(0.95);
+    opacity: 0;
+    animation: slideInUp 1s forwards;
+}
+
+.testimonial-card p {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+.testimonial-card h4 {
+    font-size: 1.2rem;
+    color: #003366;
+    font-weight: 600;
+}
+
+.testimonial-card i {
+    color: #ff9f00;
+    margin-right: 0.5rem;
+}
+
+.testimonial-card:nth-child(1) {
+    animation-delay: 0.3s;
+}
+
+.testimonial-card:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Media Queries for Responsiveness */
+
+/* Mobile Devices (max-width: 600px) */
+@media (max-width: 600px) {
+    .testimonial h2 {
+        font-size: 2rem;
+    }
+
+    .testimonial-cards {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .testimonial-card {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    .testimonial-card h4 {
+        font-size: 1rem;
+    }
+}
+
+/* Tablets (600px to 768px) */
+@media (max-width: 768px) {
+    .testimonial h2 {
+        font-size: 2.2rem;
+    }
+
+    .testimonial-cards {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .testimonial-card {
+        width: 100%;
+    }
+
+    .testimonial-card h4 {
+        font-size: 1.1rem;
+    }
+}
+
+/* Large Screens (above 768px) */
+@media (min-width: 769px) {
+    .testimonial h2 {
+        font-size: 2.5rem;
+    }
+
+    .testimonial-cards {
+        flex-direction: row;
+        gap: 2rem;
+    }
+
+    .testimonial-card {
+        width: calc(50% - 1rem);
+    }
+
+    .testimonial-card h4 {
+        font-size: 1.2rem;
+    }
+}
+
+
+/* Media Queries for Responsiveness */
+
+/* Small devices (phones, less than 600px) */
+@media (max-width: 600px) {
+    h2 {
+        font-size: 2rem;
+    }
+
+    .testimonial-cards {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .testimonial-card {
+        width: 100%;
+    }
+
+    .why-choose-us {
+        padding: 1.5rem;
+    }
+
+    ul li {
+        font-size: 0.95rem;
+    }
+}
+
+/* Medium devices (tablets, 600px to 768px) */
+@media (max-width: 768px) {
+    h2 {
+        font-size: 2.2rem;
+    }
+
+    .testimonial-cards {
+        flex-direction: row;
+        gap: 1.5rem;
+    }
+
+    .testimonial-card {
+        width: calc(50% - 1rem);
+    }
+
+    .why-choose-us {
+        padding: 2rem;
+    }
+}
+
+/* Larger devices (desktops, larger than 768px) */
+@media (min-width: 769px) {
+    h2 {
+        font-size: 2.5rem;
+    }
+
+    .testimonial-cards {
+        flex-direction: row;
+        gap: 2rem;
+    }
+
+    .testimonial-card {
+        width: calc(50% - 1rem);
+    }
+
+    .why-choose-us {
+        padding: 2rem;
+    }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #343a40;
+    color: white;
+    margin-top: 40px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .course-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .course-card {
+        width: 80%;
+    }
+
+    .testimonial-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .testimonial-card {
+        width: 80%;
+    }
+}
+
+@media (max-width: 480px) {
+    .course-card {
+        width: 100%;
+    }
+
+    .testimonial-card {
+        width: 100%;
+    }
+
+    .intro h1 {
+        font-size: 2rem;
+    }
+
+    .intro p {
+        font-size: 1rem;
+    }
+
+    footer p {
+        font-size: 0.9rem;
+    }
+}

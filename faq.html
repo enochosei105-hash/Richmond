@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - NCC Aviation</title>
+    <link rel="stylesheet" href="faq.css">
+    <!-- Add font awesome for chatbot icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+ <!-- Home Page -->
+ <header>
+       
+    <!-- Navigation Section -->
+    <nav>
+       <!-- Logo -->
+       <div class="logo">
+           <img src="https://static.vecteezy.com/system/resources/previews/016/469/320/non_2x/aircraft-airplane-flight-taking-off-plane-logo-vector.jpg" alt="Aviation Logo">
+       </div>
+
+       <!-- Hamburger Menu for Mobile (Initially Hidden) -->
+       <div class="hamburger-menu" onclick="toggleMenu()">
+           <div class="bar"></div>
+           <div class="bar"></div>
+           <div class="bar"></div>
+       </div>
+
+       <!-- Navigation Links -->
+       <ul id="nav-links">
+           <li><a href="index.html">Home</a></li>
+           <li><a href="faq.html">FAQ</a></li>
+           <li><a href="member-area.html">Member Area</a></li>
+           <li><a href="community-group.html">Community Group</a></li>
+           <li><a href="places-to-fly.html">Latest Places to Fly</a></li>
+           <li><a href="training-online.html">Training Online</a></li>
+           <li><a href="reviews.html">Review</a></li>
+       </ul>
+
+       <!-- Close Icon for Mobile Menu (Only visible inside the popup) -->
+       <div class="close-menu" onclick="closeMenu()">X</div>
+   </nav>
+
+   <!-- Your Content Here -->       
+       
+   <section class="welcome-section">
+       <h1>FREQUENTLY ASKED QUESTIONS (FAQ's)</h1>
+     </section>      
+   </header>
+
+   <main>
+    <section id="faq">
+        <div class="faq-item">
+            <div class="faq-header">
+                <span class="faq-icon">🔍</span>
+                <h2>Q1: What is required to fly a drone legally?</h2>
+            </div>
+            <p>To fly a drone legally, you need to register your drone with the aviation authority in your country. In many cases, you will also need to pass a certification or training test, depending on the weight of the drone and its intended use (commercial or recreational).</p>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-header">
+                <span class="faq-icon">📍</span>
+                <h2>Q2: Where can I fly drones?</h2>
+            </div>
+            <p>Drone flying is allowed only in designated areas. Always check with local aviation authorities for approved flight zones, including specific no-fly zones around airports or government buildings. You can also use apps that show current no-fly zones.</p>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-header">
+                <span class="faq-icon">⚠️</span>
+                <h2>Q3: What are the safety guidelines for drone flying?</h2>
+            </div>
+            <p>When flying a drone, always maintain a visual line of sight, avoid flying near airports or crowded areas, and avoid flying above the maximum altitude limit set by local authorities. Always fly responsibly to ensure the safety of people and property.</p>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-header">
+                <span class="faq-icon">🌧️</span>
+                <h2>Q4: Can I fly my drone in bad weather?</h2>
+            </div>
+            <p>Flying a drone in bad weather, such as high winds, rain, or fog, is not recommended. Poor weather conditions can impair your control over the drone and pose risks to its safety. Always check the weather before you fly.</p>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-header">
+                <span class="faq-icon">📶</span>
+                <h2>Q5: What do I do if my drone loses signal?</h2>
+            </div>
+            <p>If your drone loses signal, most drones have a built-in feature that allows them to automatically return to the launch point. However, if this does not happen, some drones will hover until the signal is restored. It's crucial to fly in areas with strong signal strength.</p>
+        </div>
+    </section>
+        <!-- Chatbot Icon -->
+        <a href="chatbot.html" class="chatbot-icon">
+            <i class="fas fa-comment-alt"></i>
+        </a>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Community Group</a></li>
+                    <li><a href="#">Reviews</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><a href="#">Email: info@nccaviation.com</a></li>
+                    <li><a href="#">Phone: +123-456-7890</a></li>
+                </ul>
+            </div>
+        </div>
+        <p>&copy; 2024 NCC Aviation Community Group</p>
+    </footer>
+
+    
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById("nav-links");
+            const hamburger = document.querySelector(".hamburger-menu");
+            const closeMenu = document.querySelector(".close-menu");
+
+            navLinks.classList.toggle("active");
+            hamburger.classList.toggle("hide");
+            closeMenu.classList.toggle("show");
+        }
+
+        function closeMenu() {
+            const navLinks = document.getElementById("nav-links");
+            const hamburger = document.querySelector(".hamburger-menu");
+            const closeMenu = document.querySelector(".close-menu");
+
+            navLinks.classList.remove("active");
+            hamburger.classList.remove("hide");
+            closeMenu.classList.remove("show");
+        }
+    </script>
+</body>
+</html>

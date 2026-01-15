@@ -1,0 +1,768 @@
+/* General Styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Navigation Styles */
+nav {
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366); /* Updated aviation-inspired gradient */
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1000;
+}
+
+nav .logo img {
+    width: 70px; /* Set logo width */
+    height: 60px; /* Set logo height */
+    border-radius: 50%; /* Circular logo */
+    object-fit: cover;
+    display: block;
+    margin-right: 400px;
+    overflow: hidden;
+    object-fit: cover;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: flex-end; /* Align links to the right */
+    align-items: center;
+    margin: 0;
+    gap: 10px; /* Reduced gap between links */
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px; /* Increased font size for desktop */
+    font-weight: bold;
+    letter-spacing: 1px; /* Slight spacing for modern look */
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+    color: #FFD700; /* Highlight color on hover */
+    transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
+/* Hamburger Menu Styles - Visible only on mobile viewports */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.hamburger-menu .bar {
+    background-color: white;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* Popup Menu for Mobile */
+nav ul.active {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #1E75D8, #56C6E8, #2D3E69, #003366); /* Matching gradient for the popup */
+    text-align: right; /* Align text to the right */
+    padding: 60px 20px; /* Padding to push content below hamburger menu */
+    border-radius: 8px;
+}
+
+nav ul li {
+    margin: 15px 0;
+}
+
+nav ul li a {
+    font-size: 15px; /* Reduced font size */
+    font-weight: 600;
+    color: white;
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover {
+    color: #FFD700; /* Highlight color on hover */
+}
+
+/* Close Menu Button Styles */
+.close-menu {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 25px; /* Reduced size */
+    font-weight: normal; /* Reduced font weight */
+    color: red; /* Set to red */
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.close-menu.show {
+    display: block; /* Visible when active */
+}
+
+.close-menu:hover {
+    background-color: rgba(255, 0, 0, 0.2); /* Light red background on hover */
+}
+
+/* Mobile Viewport Styles */
+@media (max-width: 768px) {
+    nav ul {
+        display: none; /* Hide the navigation on mobile */
+    }
+
+    .hamburger-menu {
+        display: flex; /* Show the hamburger menu */
+    }
+
+    nav .logo {
+        display: none; /* Hide the logo on mobile */
+    }
+
+    .close-menu {
+        display: none; /* Ensure close button isn't visible before menu opens */
+    }
+
+    nav ul.active {
+        display: block;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
+    nav ul li a {
+        font-size: 15px; /* Font size for mobile */
+    }
+
+    .hamburger-menu {
+        margin-right: 20px; /* Add more spacing between the hamburger icon and text */
+    }
+}
+
+/* Desktop Viewport Styles */
+@media (min-width: 769px) {
+    nav ul {
+        display: flex; /* Display links in a row */
+    }
+
+    nav ul li {
+        margin: 0 20px; /* Add more spacing between nav links */
+    }
+
+    nav ul li a {
+        font-size: 20px; /* Increased font size */
+        font-weight: 700; /* Bold text */
+        color: white;
+        letter-spacing: 1px; /* Slight letter-spacing for modern styling */
+        transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+    }
+
+    nav ul li a:hover {
+        color: #FFD700; /* Highlight color on hover */
+        transform: scale(1.1); /* Slight zoom effect on hover */
+    }
+
+    nav .logo {
+        display: block; /* Show logo on desktop */
+    }
+
+    .hamburger-menu {
+        display: none; /* Hide the hamburger icon */
+    }
+
+    nav ul.active {
+        display: flex; /* Keep the desktop navigation as flex */
+    }
+}
+/* Set up a full-screen container for the section */
+.welcome-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;  /* Makes the section cover the full viewport height */
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366); /* Updated aviation-inspired gradient */
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+    padding: 0 20px;
+  }
+  
+  /* General Styles */
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366);
+}
+
+/* Navigation Styles */
+nav {
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366); /* Updated aviation-inspired gradient */
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1000;
+}
+
+nav .logo img {
+    width: 70px; /* Set logo width */
+    height: 60px; /* Set logo height */
+    border-radius: 50%; /* Circular logo */
+    object-fit: cover;
+    display: block;
+    margin-right: 20px; /* Reduced margin for better spacing */
+    overflow: hidden;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: flex-end; /* Align links to the right */
+    align-items: center;
+    margin: 0;
+    gap: 5px; /* Adjusted gap for balance */
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px; /* Increased font size for desktop */
+    font-weight: bold;
+    letter-spacing: 1px; /* Slight spacing for modern look */
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+    color: #FFD700; /* Highlight color on hover */
+    transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
+/* Hamburger Menu Styles - Visible only on mobile viewports */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.hamburger-menu .bar {
+    background-color: white;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* Popup Menu for Mobile */
+nav ul.active {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #1E75D8, #56C6E8, #2D3E69, #003366); /* Matching gradient for the popup */
+    text-align: right; /* Align text to the right */
+    padding: 60px 20px; /* Padding to push content below hamburger menu */
+    border-radius: 8px;
+}
+
+nav ul li {
+    margin: 15px 0;
+}
+
+nav ul li a {
+    font-size: 18px; /* Increased font size for mobile */
+    font-weight: 600;
+    color: white;
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover {
+    color: #FFD700; /* Highlight color on hover */
+}
+
+/* Close Menu Button Styles */
+.close-menu {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 25px; /* Reduced size */
+    font-weight: normal; /* Reduced font weight */
+    color: red; /* Set to red */
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.close-menu.show {
+    display: block; /* Visible when active */
+}
+
+.close-menu:hover {
+    background-color: rgba(255, 0, 0, 0.2); /* Light red background on hover */
+}
+
+/* Mobile Viewport Styles */
+@media (max-width: 768px) {
+    nav ul {
+        display: none; /* Hide the navigation on mobile */
+    }
+
+    .hamburger-menu {
+        display: flex; /* Show the hamburger menu */
+    }
+
+    nav .logo {
+        display: none; /* Hide the logo on mobile */
+    }
+
+    .close-menu {
+        display: block; /* Show close menu button on mobile */
+    }
+
+    nav ul.active {
+        display: block;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
+    nav ul li a {
+        font-size: 18px; /* Larger font size on mobile */
+    }
+
+    .hamburger-menu {
+        margin-right: 20px; /* More spacing between the hamburger icon and text */
+    }
+}
+
+/* Desktop Viewport Styles */
+@media (min-width: 769px) {
+    nav ul {
+        display: flex; /* Display links in a row */
+    }
+
+    nav ul li {
+        margin: 0 20px; /* Add more spacing between nav links */
+    }
+
+    nav ul li a {
+        font-size: 18px; /* Standard font size for desktop */
+        font-weight: 700; /* Bold text */
+        color: white;
+        letter-spacing: 1px; /* Slight letter-spacing for modern styling */
+        transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+    }
+
+    nav ul li a:hover {
+        color: #FFD700; /* Highlight color on hover */
+        transform: scale(1.1); /* Slight zoom effect on hover */
+    }
+
+    nav .logo {
+        display: block; /* Show logo on desktop */
+    }
+
+    .hamburger-menu {
+        display: none; /* Hide the hamburger icon */
+    }
+
+    nav ul.active {
+        display: flex; /* Keep the desktop navigation as flex */
+    }
+}
+
+/* Main Content */
+main {
+    padding: 2rem;
+}
+
+h2 {
+    color: #333;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.content ul {
+    list-style-type: none;
+    padding: 0;
+    font-size: 1rem;
+}
+
+.content ul li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.content strong {
+    font-weight: 600;
+}
+
+/* Ticker Section */
+.ticker {
+    background-color: #fff;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.ticker-container {
+    overflow: hidden;
+    width: 100%;
+}
+
+.ticker-images {
+    display: flex;
+    animation: ticker 25s linear infinite;
+}
+
+.ticker-images img {
+    width: 100%;
+    max-width: 300px;
+    margin-right: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Keyframe Animation for Ticker */
+@keyframes ticker {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .ticker-images img {
+        max-width: 200px;
+    }
+
+    .content ul li {
+        font-size: 0.9rem;
+    }
+
+    header nav ul li {
+        display: block;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    header nav ul li {
+        font-size: 0.9rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .content ul li {
+        font-size: 0.8rem;
+    }
+}
+/* Global Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body and General Styles */
+body {
+    font-family: 'Playfair Display', serif; /* Artistic and elegant font */
+    line-height: 1.6;
+    background-color: #ffffff;
+    color: #333;
+}
+
+/* Content Section */
+.content {
+    padding: 40px 20px;
+    background-color: #ffffff;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.content h2 {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: 'Merriweather', serif; /* More elegant font */
+}
+
+.content p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* List Styling */
+.content ul {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+.content ul li {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.content ul li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.content ul li strong {
+    color: #2c3e50;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .content h2 {
+        font-size: 2rem; /* Adjust heading size */
+    }
+
+    .content p {
+        font-size: 1rem; /* Adjust paragraph size */
+    }
+
+    .content ul li {
+        font-size: 1rem; /* Adjust list item size */
+    }
+}
+
+@media (max-width: 480px) {
+    .content {
+        padding: 20px;
+    }
+
+    .content h2 {
+        font-size: 1.5rem; /* Smaller heading for mobile */
+    }
+
+    .content p {
+        font-size: 0.9rem; /* Smaller text for mobile */
+    }
+
+    .content ul li {
+        font-size: 0.9rem; /* Smaller list item text */
+    }
+}
+
+/* Container for the video ticker */
+.video-ticker {
+    position: relative;
+    width: 100%;
+    overflow: hidden; /* Hide anything outside the container */
+    background-color: #555;
+}
+
+/* Flex container for the video slides */
+.video-container {
+    display: flex;
+    animation: slideVideos 50s infinite linear; /* Animates the video container */
+}
+
+/* Each video slide */
+.video-slide {
+    flex-shrink: 0;   /* Prevent shrinking of video slides */
+    width: 90vw;     /* Make each slide take the full viewport width */
+    height: auto;     /* Let the height adjust based on video aspect ratio */
+}
+
+/* Style for iframe (videos) */
+iframe {
+    width: 500px;      /* Make the iframe take the full width of its container */
+    height: 100%;     /* Ensure the iframe's height fills the container */
+    border: none;     /* Remove iframe border */
+}
+
+/* Animation to slide the videos from right to left */
+@keyframes slideVideos {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-100%); /* Move by 100% of the container width */
+    }
+}
+
+/* Media Queries for responsiveness */
+
+/* For small screens (mobile devices) */
+@media (max-width: 768px) {
+    .video-slide {
+        width: 100vw;  /* Each video takes full viewport width on mobile */
+    }
+
+    iframe {
+        height: 56.25vw;  /* Maintain a 16:9 aspect ratio for mobile devices */
+    }
+}
+
+/* For larger screens (tablets and desktops) */
+@media (min-width: 769px) {
+    .video-slide {
+        width: 100vw;  /* Each video takes full viewport width on larger screens */
+    }
+
+    iframe {
+        height: 56.25vw;  /* Maintain a 16:9 aspect ratio for tablets and desktops */
+    }
+}
+
+/* For extra large screens (e.g., desktops with wide screens) */
+@media (min-width: 1200px) {
+    .video-slide {
+        width: 100vw;  /* Each video takes full viewport width on very large screens */
+    }
+
+    iframe {
+        height: 56.25vw;  /* Maintain a 16:9 aspect ratio */
+    }
+}
+
+/* Container for centering the heading */
+.artistic-heading-wrapper {
+    display: flex; /* Flexbox layout */
+    justify-content: center; /* Centers the heading horizontally */
+    align-items: center; /* Centers the heading vertically */
+    text-align: center; /* Centers the text within the heading */
+}
+
+/* Artistic style for the h2 heading */
+.artistic-heading {
+    font-family: 'Georgia', serif; /* Elegant serif font */
+    font-size: 5vw; /* Dynamic font size based on viewport width */
+    font-weight: bold; /* Bold text for emphasis */
+    color: #fff; /* White text */
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366); /* Updated aviation-inspired gradient */
+    background-clip: text; /* Applies the gradient to the text itself */
+    -webkit-background-clip: text; /* Necessary for webkit browsers like Safari */
+    text-align: center; /* Centers the text */
+    letter-spacing: 1px; /* Slightly space out the letters */
+    text-transform: uppercase; /* Make the text uppercase */
+    padding: 20px; /* Adds padding around the text */
+    margin-bottom: 30px; /* Space below the heading */
+    position: relative;
+    display: inline-block;
+}
+
+/* Adding an artistic text shadow */
+.artistic-heading::before {
+    content: ''; /* Creates the shadow element */
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.15); /* Shadow color */
+    z-index: -1; /* Places the shadow behind the text */
+    border-radius: 8px; /* Rounded corners for the shadow */
+}
+
+/* Add a subtle animation to make it more dynamic */
+@keyframes glow {
+    0% {
+        text-shadow: 0 0 5px #ff6f61, 0 0 10px #ff6f61, 0 0 15px #ff6f61;
+    }
+    50% {
+        text-shadow: 0 0 15px #f7b42c, 0 0 30px #ffda79, 0 0 45px #ff6f61;
+    }
+    100% {
+        text-shadow: 0 0 5px #ff6f61, 0 0 10px #ff6f61, 0 0 15px #ff6f61;
+    }
+}
+
+.artistic-heading:hover {
+    animation: glow 1.5s ease-in-out infinite; /* Adds a glowing effect on hover */
+    cursor: pointer; /* Changes cursor to pointer on hover */
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .artistic-heading {
+        font-size: 7vw; /* Smaller font size on tablets */
+        padding: 15px; /* Reduced padding for smaller screens */
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .artistic-heading {
+        font-size: 10vw; /* Even smaller font size on small screens */
+        padding: 10px; /* Further reduce padding */
+    }
+}

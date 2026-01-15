@@ -1,0 +1,85 @@
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+}
+
+/* Header Styling */
+header {
+    background-color: #2d3e50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+header nav ul li {
+    display: inline-block;
+    margin-right: 20px;
+    padding: 0 10px;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* Flight Monitoring Section */
+#flight-monitoring {
+    padding: 30px;
+    background-color: #ffffff;
+    text-align: center;
+    margin-top: 20px;
+}
+
+#map {
+    height: 600px; /* Increased height for better map visibility */
+}
+
+/* Footer */
+footer {
+    background-color: #2d3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* FontAwesome icon size adjustments */
+.leaflet-div-icon i {
+    font-size: 24px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.leaflet-div-icon:hover i {
+    transform: scale(1.2); /* Slight zoom effect on hover */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #map {
+        height: 350px; /* Make map smaller on smaller screens */
+    }
+
+    header nav ul {
+        text-align: center;
+        padding-top: 10px;
+    }
+
+    header nav ul li {
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    footer {
+        padding: 10px;
+    }
+}

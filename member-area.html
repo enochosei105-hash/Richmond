@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Area - NCC Aviation</title>
+    <link rel="stylesheet" href="member.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <!-- Navigation Section -->
+        <nav>
+            <!-- Logo -->
+            <div class="logo">
+                <img src="https://static.vecteezy.com/system/resources/previews/016/469/320/non_2x/aircraft-airplane-flight-taking-off-plane-logo-vector.jpg" alt="Aviation Logo">
+            </div>
+
+            <!-- Hamburger Menu for Mobile (Initially Hidden) -->
+            <div class="hamburger-menu" onclick="toggleMenu()">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+
+            <!-- Navigation Links -->
+            <ul id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="member-area.html">Member Area</a></li>
+                <li><a href="community-group.html">Community Group</a></li>
+                <li><a href="places-to-fly.html">Latest Places to Fly</a></li>
+                <li><a href="training-online.html">Training Online</a></li>
+                <li><a href="reviews.html">Review</a></li>
+            </ul>
+
+            <!-- Close Icon for Mobile Menu -->
+            <div class="close-menu" onclick="closeMenu()">X</div>
+        </nav>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h1>MEMBERSHIP AREA</h1>
+        </section>
+    </header>
+
+    <main>
+        <!-- Welcome Section -->
+        <section id="welcome-section">
+            <h2>Welcome to NCC Aviation</h2>
+            <p>Join our community of drone enthusiasts and aviation professionals to stay updated with the latest news, training, and places to fly!</p>
+            <img src="https://www.sify.com/wp-content/uploads/2023/10/drone_flickr_1200.jpg" alt="Aviation Image">
+        </section>
+
+        <!-- Registration Section -->
+        <section id="registration-form">
+            <h2>Sign Up Today</h2>
+            <form action="submit-registration.php" method="POST">
+                <label for="email">Enter your Email:</label>
+                <input type="email" id="email" name="email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </section>
+
+        <!-- Benefits Section -->
+        <section id="benefits-section">
+            <h2>Benefits of Membership</h2>
+            <div class="benefit-item">
+                <img src="https://emerj.com/wp-content/uploads/2018/04/unmanned-aerial-vehicles-uavs-comparing-the-usa-israel-and-china-1380x581.png" alt="Benefit 1">
+                <p><strong>Exclusive Content</strong> - Access to expert guides and drone flying tutorials.</p>
+            </div>
+            <div class="benefit-item">
+                <img src="https://marvel-b1-cdn.bc0a.com/f00000000249826/nbaa.org/wp-content/uploads/2019/07/Leadership-1097x731.jpg" alt="Benefit 2">
+                <p><strong>Community Support</strong> - Join discussions and get advice from experienced pilots.</p>
+            </div>
+            <div class="benefit-item">
+                <img src="https://i.pcmag.com/imagery/articles/03H75rM3UVOqLMTurAwGTQY-5..v1698958295.png" alt="Benefit 3">
+                <p><strong>Special Offers</strong> - Receive discounts on drone products and services.</p>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Twitter</a></li>
+            <li><a href="#">Instagram</a></li>
+        </ul>
+        <p>&copy; 2024 NCC Aviation Community Group</p>
+    </footer>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("Thank you for subscribing!");
+        });
+    </script>
+</body>
+</html>

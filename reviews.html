@@ -1,0 +1,906 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews - Aviation Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f7fa;
+            color: #333;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            background-color: #4a90e2;
+            padding: 10px 0;
+        }
+
+        .navigation li {
+            list-style: none;
+            margin: 0 20px;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .navigation a:hover {
+            color: #1e3a8a;
+        }
+
+        .content {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .content h2 {
+            font-size: 2rem;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        .content p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .review-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .review-item {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .review-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .review-item .stars {
+            color: #ff9f00;
+            margin-bottom: 10px;
+        }
+
+        .review-item .stars span {
+            margin-right: 5px;
+        }
+
+        .review-item .customer-name {
+            font-size: 1.5rem;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .review-item .customer-comment {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .review-form {
+            margin-top: 40px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            width: 50%;
+            margin: 0 auto;
+        }
+
+        .review-form input,
+        .review-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .review-form button {
+            padding: 10px 20px;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .review-form button:hover {
+            background-color: #1e3a8a;
+        }
+
+        .game-container {
+            margin-top: 40px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .game-container button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .game-container button:hover {
+            background-color: #1e3a8a;
+        }
+
+        .review-btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #4a90e2;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-radius: 20px;  /* Rounded corners */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #1e3a8a;
+            transform: translateY(-4px);
+        }
+
+        .btn:active {
+            background-color: #123b6b;
+            transform: translateY(2px);
+        }
+
+        @media (max-width: 768px) {
+            .review-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .content h2 {
+                font-size: 1.8rem;
+            }
+
+            .review-item .customer-name {
+                font-size: 1.3rem;
+            }
+
+            .review-item .customer-comment {
+                font-size: 1rem;
+            }
+
+            .review-form {
+                width: 80%;
+            }
+
+            .btn {
+                font-size: 1rem;
+                padding: 10px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .review-container {
+                grid-template-columns: 1fr;
+            }
+
+            .content h2 {
+                font-size: 1.5rem;
+            }
+
+            .review-item .customer-name {
+                font-size: 1.2rem;
+            }
+
+            .review-item .customer-comment {
+                font-size: 0.9rem;
+            }
+
+            .review-form {
+                width: 100%;
+            }
+
+            .btn {
+                font-size: 1rem;
+                padding: 10px 20px;
+            }
+        }
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366);
+}
+
+/* Navigation Styles */
+nav {
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366); /* Updated aviation-inspired gradient */
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1000;
+}
+
+nav .logo img {
+    width: 70px; /* Set logo width */
+    height: 60px; /* Set logo height */
+    border-radius: 50%; /* Circular logo */
+    object-fit: cover;
+    display: block;
+    margin-right: 400px;
+    overflow: hidden;
+    object-fit: cover;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: flex-end; /* Align links to the right */
+    align-items: center;
+    margin: 0;
+    gap: 10px; /* Reduced gap between links */
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px; /* Increased font size for desktop */
+    font-weight: bold;
+    letter-spacing: 1px; /* Slight spacing for modern look */
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+    color: #FFD700; /* Highlight color on hover */
+    transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
+/* Hamburger Menu Styles - Visible only on mobile viewports */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.hamburger-menu .bar {
+    background-color: white;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* Popup Menu for Mobile */
+nav ul.active {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #1E75D8, #56C6E8, #2D3E69, #003366); /* Matching gradient for the popup */
+    text-align: right; /* Align text to the right */
+    padding: 60px 20px; /* Padding to push content below hamburger menu */
+    border-radius: 8px;
+}
+
+nav ul li {
+    margin: 15px 0;
+}
+
+nav ul li a {
+    font-size: 15px; /* Reduced font size */
+    font-weight: 600;
+    color: white;
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover {
+    color: #FFD700; /* Highlight color on hover */
+}
+
+/* Close Menu Button Styles */
+.close-menu {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 25px; /* Reduced size */
+    font-weight: normal; /* Reduced font weight */
+    color: red; /* Set to red */
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.close-menu.show {
+    display: block; /* Visible when active */
+}
+
+.close-menu:hover {
+    background-color: rgba(255, 0, 0, 0.2); /* Light red background on hover */
+}
+
+/* Mobile Viewport Styles */
+@media (max-width: 768px) {
+    nav ul {
+        display: none; /* Hide the navigation on mobile */
+    }
+
+    .hamburger-menu {
+        display: flex; /* Show the hamburger menu */
+    }
+
+    nav .logo {
+        display: none; /* Hide the logo on mobile */
+    }
+
+    .close-menu {
+        display: none; /* Ensure close button isn't visible before menu opens */
+    }
+
+    nav ul.active {
+        display: block;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
+    nav ul li a {
+        font-size: 15px; /* Font size for mobile */
+    }
+
+    .hamburger-menu {
+        margin-right: 20px; /* Add more spacing between the hamburger icon and text */
+    }
+}
+
+/* Desktop Viewport Styles */
+@media (min-width: 769px) {
+    nav ul {
+        display: flex; /* Display links in a row */
+    }
+
+    nav ul li {
+        margin: 0 20px; /* Add more spacing between nav links */
+    }
+
+    nav ul li a {
+        font-size: 20px; /* Increased font size */
+        font-weight: 700; /* Bold text */
+        color: white;
+        letter-spacing: 1px; /* Slight letter-spacing for modern styling */
+        transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+    }
+
+    nav ul li a:hover {
+        color: #FFD700; /* Highlight color on hover */
+        transform: scale(1.1); /* Slight zoom effect on hover */
+    }
+
+    nav .logo {
+        display: block; /* Show logo on desktop */
+    }
+
+    .hamburger-menu {
+        display: none; /* Hide the hamburger icon */
+    }
+
+    nav ul.active {
+        display: flex; /* Keep the desktop navigation as flex */
+    }
+}
+/* Set up a full-screen container for the section */
+.welcome-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;  /* Makes the section cover the full viewport height */
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366); /* Updated aviation-inspired gradient */
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+    padding: 0 20px;
+  }
+  
+  /* General Styles */
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366);
+}
+
+/* Navigation Styles */
+nav {
+    background: linear-gradient(135deg, #2D3E69, #56C6E8, #1E75D8, #003366); /* Updated aviation-inspired gradient */
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1000;
+}
+
+nav .logo img {
+    width: 70px; /* Set logo width */
+    height: 60px; /* Set logo height */
+    border-radius: 50%; /* Circular logo */
+    object-fit: cover;
+    display: block;
+    margin-right: 20px; /* Reduced margin for better spacing */
+    overflow: hidden;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: flex-end; /* Align links to the right */
+    align-items: center;
+    margin: 0;
+    gap: 5px; /* Adjusted gap for balance */
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px; /* Increased font size for desktop */
+    font-weight: bold;
+    letter-spacing: 1px; /* Slight spacing for modern look */
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+    color: #FFD700; /* Highlight color on hover */
+    transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
+/* Hamburger Menu Styles - Visible only on mobile viewports */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.hamburger-menu .bar {
+    background-color: white;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* Popup Menu for Mobile */
+nav ul.active {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #1E75D8, #56C6E8, #2D3E69, #003366); /* Matching gradient for the popup */
+    text-align: right; /* Align text to the right */
+    padding: 60px 20px; /* Padding to push content below hamburger menu */
+    border-radius: 8px;
+}
+
+nav ul li {
+    margin: 15px 0;
+}
+
+nav ul li a {
+    font-size: 18px; /* Increased font size for mobile */
+    font-weight: 600;
+    color: white;
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a:hover {
+    color: #FFD700; /* Highlight color on hover */
+}
+
+/* Close Menu Button Styles */
+.close-menu {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 25px; /* Reduced size */
+    font-weight: normal; /* Reduced font weight */
+    color: red; /* Set to red */
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.close-menu.show {
+    display: block; /* Visible when active */
+}
+
+.close-menu:hover {
+    background-color: rgba(255, 0, 0, 0.2); /* Light red background on hover */
+}
+
+/* Mobile Viewport Styles */
+@media (max-width: 768px) {
+    nav ul {
+        display: none; /* Hide the navigation on mobile */
+    }
+
+    .hamburger-menu {
+        display: flex; /* Show the hamburger menu */
+    }
+
+    nav .logo {
+        display: none; /* Hide the logo on mobile */
+    }
+
+    .close-menu {
+        display: block; /* Show close menu button on mobile */
+    }
+
+    nav ul.active {
+        display: block;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
+    nav ul li a {
+        font-size: 18px; /* Larger font size on mobile */
+    }
+
+    .hamburger-menu {
+        margin-right: 20px; /* More spacing between the hamburger icon and text */
+    }
+}
+
+/* Desktop Viewport Styles */
+@media (min-width: 769px) {
+    nav ul {
+        display: flex; /* Display links in a row */
+    }
+
+    nav ul li {
+        margin: 0 20px; /* Add more spacing between nav links */
+    }
+
+    nav ul li a {
+        font-size: 18px; /* Standard font size for desktop */
+        font-weight: 700; /* Bold text */
+        color: white;
+        letter-spacing: 1px; /* Slight letter-spacing for modern styling */
+        transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+    }
+
+    nav ul li a:hover {
+        color: #FFD700; /* Highlight color on hover */
+        transform: scale(1.1); /* Slight zoom effect on hover */
+    }
+
+    nav .logo {
+        display: block; /* Show logo on desktop */
+    }
+
+    .hamburger-menu {
+        display: none; /* Hide the hamburger icon */
+    }
+
+    nav ul.active {
+        display: flex; /* Keep the desktop navigation as flex */
+    }
+}
+    </style>
+    
+</head>
+<body>
+
+    <header>
+         <!-- Navigation Section -->
+     <nav>
+        <!-- Logo -->
+        <div class="logo">
+            <img src="https://static.vecteezy.com/system/resources/previews/016/469/320/non_2x/aircraft-airplane-flight-taking-off-plane-logo-vector.jpg" alt="Aviation Logo">
+        </div>
+
+        <!-- Hamburger Menu for Mobile (Initially Hidden) -->
+        <div class="hamburger-menu" onclick="toggleMenu()">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="member-area.html">Member Area</a></li>
+            <li><a href="community-group.html">Community Group</a></li>
+            <li><a href="places-to-fly.html">Latest Places to Fly</a></li>
+            <li><a href="training-online.html">Training Online</a></li>
+            <li><a href="reviews.html">Review</a></li>
+        </ul>
+
+        <!-- Close Icon for Mobile Menu (Only visible inside the popup) -->
+        <div class="close-menu" onclick="closeMenu()">X</div>
+    </nav>
+    </header>
+
+    <div class="content">
+        <h2>Customer Reviews</h2>
+        <p>Here’s what our students and clients have to say about our aviation training and services.</p>
+
+        <div class="review-container">
+            <!-- Review items (same as before) -->
+                <!-- Review items here -->
+            <div class="review-item">
+                <div class="stars">
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                    <span class="star">&#9733;</span>
+                </div>
+                <p class="customer-name">John Doe</p>
+                <p class="customer-comment">"Aviation Hub offers amazing online courses! The material was easy to follow, and I felt confident in my skills. Highly recommend!"</p>
+            </div>
+
+   <!-- 2nd Review -->
+   <div class="review-item">
+    <div class="stars">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+    </div>
+    <p class="customer-name">Jane Smith</p>
+    <p class="customer-comment">"The training was thorough and well-structured. I recommend it to anyone who wants to get into aviation. The instructors are top-notch!"</p>
+</div>
+
+<!-- 3rd Review -->
+<div class="review-item">
+    <div class="stars">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+    </div>
+    <p class="customer-name">Mark Johnson</p>
+    <p class="customer-comment">"Great customer service and excellent resources. Highly recommend for anyone interested in aviation. The community is very supportive!"</p>
+</div>
+
+<!-- 4th Review -->
+<div class="review-item">
+    <div class="stars">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9734;</span>
+    </div>
+    <p class="customer-name">Sara Williams</p>
+    <p class="customer-comment">"The online training modules are very comprehensive and well-organized. I learned a lot and feel much more confident in my flying skills."</p>
+</div>
+
+<!-- 5th Review -->
+<div class="review-item">
+    <div class="stars">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+    </div>
+    <p class="customer-name">David Lee</p>
+    <p class="customer-comment">"The instructors are very knowledgeable and patient. The training was challenging but rewarding. I highly recommend Aviation Hub!"</p>
+</div>
+
+<!-- 6th Review -->
+<div class="review-item">
+    <div class="stars">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9734;</span>
+    </div>
+    <p class="customer-name">Emily Brown</p>
+    <p class="customer-comment">"The community is very welcoming and supportive. The resources provided are top-notch and the training is excellent. Highly recommend!"</p>
+</div>
+
+<!-- 7th Review -->
+<div class="review-item">
+    <div class="stars">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+    </div>
+    <p class="customer-name">Robert Walker</p>
+    <p class="customer-comment">"My experience was fantastic. The flight crew was professional and the flight was incredibly smooth."</p>
+</div>
+
+<!-- 8th Review -->
+<div class="review-item">
+    <div class="stars">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9734;</span>
+    </div>
+    <p class="customer-name">Sarah Williams</p>
+    <p class="customer-comment">"Great flight with excellent service. It was a smooth ride, and I loved the onboard WiFi!"</p>
+</div>
+
+<!-- 9th Review -->
+<div class="review-item">
+    <div class="stars">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+    </div>
+    <p class="customer-name">Daniel Miller</p>
+    <p class="customer-comment">"The crew was amazing, but I feel like the seating could use more legroom for long-haul flights."</p>
+</div>
+
+<!-- 10th Review -->
+<div class="review-item">
+    <div class="stars">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+    </div>
+    <p class="customer-name">Emily Davis</p>
+    <p class="customer-comment">"The flight was excellent, but I think they could improve the food options for vegetarian passengers."</p>
+</div>
+
+<!-- 11th Review -->
+<div class="review-item">
+    <div class="stars">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+    </div>
+    <p class="customer-name">Chris Brown</p>
+    <p class="customer-comment">"It was a perfect experience! Great customer service, smooth flight, and great value for money."</p>
+</div>
+
+<!-- 12th Review -->
+<div class="review-item">
+    <div class="stars">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+    </div>
+    <p class="customer-name">William Harris</p>
+    <p class="customer-comment">"The onboard entertainment was fantastic! Plenty of movies, games, and music to choose from."</p>
+</div>
+
+<!-- Example Review 1 -->
+<div class="review-item">
+    <div class="stars">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+    </div>
+    <p class="customer-name">John Doe</p>
+    <p class="customer-comment">"Aviation Hub offers amazing online courses! The material was easy to follow, and I felt confident in my skills. Highly recommend!"</p>
+</div>
+
+<!-- Example Review 2 -->
+<div class="review-item">
+    <div class="stars">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9734;</span>
+    </div>
+    <p class="customer-name">Emily Green</p>
+    <p class="customer-comment">"Great learning experience! The instructors are knowledgeable, and the content is well-organized. I learned so much in a short time."</p>
+</div>
+
+<!-- Example Review 3 -->
+<div class="review-item">
+    <div class="stars">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9734;</span>
+        <span class="star">&#9734;</span>
+    </div>
+    <p class="customer-name">Michael Smith</p>
+    <p class="customer-comment">"I enjoyed the course, but I think it could have gone into more depth in some areas. Still, I learned a lot and feel more confident."</p>
+</div>
+
+        </div>        
+        
+        <div class="review-btn-container">
+            <a href="reviewform.html" class="btn">Submit Review</a>
+        </div>
+
+    </div>
+
+    <script>
+        function submitReview() {
+            alert("Review submitted!");
+        }
+    </script>
+
+</body>
+</html>
